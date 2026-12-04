@@ -4,91 +4,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d20">
+  <meta name="theme-color" content="#10152f">
   <title>Missão Tetris: Sistema Solar</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
   <main class="jogo">
+
     <header class="cabecalho">
       <div>
-        <p class="autor">MISSÃO ESPACIAL • CIÊNCIAS</p>
-        <h1>Missão Tetris</h1>
-        <p class="subtitulo">Explorando o Sistema Solar</p>
+        <p class="subtitulo">MISSÃO ESPACIAL</p>
+        <h1>🪐 Missão Tetris</h1>
+        <p class="descricao">Organize os planetas do Sistema Solar!</p>
       </div>
-      <button id="botao-tema" class="botao-tema" aria-label="Alternar tema">☀️</button>
+
+      <button id="tema" class="botao-tema" type="button">
+        ☀️ Tema
+      </button>
     </header>
 
-    <section class="painel">
+    <section class="painel-informacoes">
       <div class="informacao">
         <span>PONTOS</span>
         <strong id="pontos">0</strong>
       </div>
+
       <div class="informacao">
         <span>FASE</span>
-        <strong id="fase">1 / 10</strong>
+        <strong id="fase">1 / 8</strong>
       </div>
+
       <div class="informacao">
-        <span>TEMPO</span>
-        <strong id="tempo">03:00</strong>
+        <span>PLANETA</span>
+        <strong id="planeta-atual">Mercúrio</strong>
       </div>
     </section>
 
     <section class="area-jogo">
-      <div class="tabuleiro-container">
+      <div class="titulo-tabuleiro">
         <h2>Campo espacial</h2>
-        <canvas id="tabuleiro" width="300" height="600">
-          Seu navegador não suporta Canvas.
-        </canvas>
+        <span id="status">Prepare-se, astronauta!</span>
       </div>
 
-      <aside class="lateral">
-        <div class="cartao">
-          <h2>Próxima peça</h2>
-          <canvas id="proxima-peca" width="120" height="120"></canvas>
-        </div>
+      <div id="tabuleiro" class="tabuleiro"
+           role="grid" aria-label="Tabuleiro do jogo">
+      </div>
 
-        <div class="cartao">
-          <h2>Missão atual</h2>
-          <p id="mensagem">Prepare-se para explorar o Sistema Solar!</p>
-        </div>
-
-        <div class="cartao">
-          <h2>Controles</h2>
-          <p>← → Mover</p>
-          <p>↓ Descer</p>
-          <p>↑ Girar peça</p>
-          <p>Espaço: queda rápida</p>
-        </div>
-      </aside>
+      <div class="peca-atual">
+        <span>PEÇA ATUAL</span>
+        <strong id="peca-atual">☄️ Mercúrio</strong>
+      </div>
     </section>
 
-    <section class="pergunta" id="area-pergunta" hidden>
-      <h2>🪐 Desafio espacial!</h2>
-      <p id="texto-pergunta"></p>
-      <div id="alternativas" class="alternativas"></div>
-      <p id="resultado-pergunta" aria-live="polite"></p>
+    <section class="controles">
+      <h2>Controles</h2>
+
+      <div class="botoes-controle">
+        <button id="esquerda" type="button">◀</button>
+        <button id="baixo" type="button">▼</button>
+        <button id="direita" type="button">▶</button>
+
+        <button id="soltar" class="botao-soltar" type="button">
+          SOLTAR PEÇA
+        </button>
+      </div>
+
+      <p class="ajuda">
+        Use as setas do teclado ou os botões para movimentar as peças.
+      </p>
     </section>
 
-    <section class="botoes">
-      <button id="iniciar">Iniciar missão</button>
-      <button id="pausar" disabled>Pausar</button>
-      <button id="reiniciar">Reiniciar</button>
+    <section class="mensagem" aria-live="polite">
+      <p id="mensagem">
+        Bem-vindo à missão! Prepare-se para organizar os planetas.
+      </p>
     </section>
 
-    <section class="controles-mobile" aria-label="Controles para celular">
-      <button data-controle="esquerda" aria-label="Mover para esquerda">◀</button>
-      <button data-controle="girar" aria-label="Girar peça">↻</button>
-      <button data-controle="direita" aria-label="Mover para direita">▶</button>
-      <button data-controle="baixo" aria-label="Descer peça">▼</button>
-      <button data-controle="queda" aria-label="Queda rápida">⏬</button>
+    <section class="instrucoes">
+      <h2>🚀 Sua missão</h2>
+      <p>
+        Organize os oito planetas na ordem correta, começando pelo
+        mais próximo do Sol.
+      </p>
+      <p>
+        Cuidado! Se as peças se acumularem até o topo do tabuleiro,
+        a missão termina.
+      </p>
+    </section>
+
+    <section id="tela-final" class="tela-final" hidden>
+      <h2 id="titulo-final">Missão concluída!</h2>
+      <p id="texto-final"></p>
+      <button id="reiniciar" type="button">
+        JOGAR NOVAMENTE
+      </button>
     </section>
 
     <footer>
-      <p>Projeto escolar de Ciências • Miguel Felix • 8º A</p>
+      <p>Projeto escolar de Ciências • 8º A</p>
+      <p>Autor: Miguel Felix</p>
     </footer>
+
   </main>
 
-  <script src="game.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>
