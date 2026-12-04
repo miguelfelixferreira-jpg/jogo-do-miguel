@@ -1,16 +1,26 @@
+
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "missao-tetris-sistema-solar",
+  "title": "Missão Tetris: Sistema Solar",
+  "author": "Miguel Felix",
+  "authorClass": "8º A",
+  "discipline": "Ciências",
+  "grades": [
+    "8º ano",
+    "Ensino Fundamental 2"
+  ],
+  "tags": [
+    "Sistema Solar",
+    "Planetas",
+    "Astronomia",
+    "Tetris",
+    "Ciências"
+  ],
+  "description": "Um desafio espacial em que o jogador precisa organizar os oito planetas do Sistema Solar na ordem correta a partir do Sol.",
+  "instructions": "Use as setas ou os botões para movimentar as peças. Coloque cada planeta na coluna correspondente. Complete os oito planetas para vencer. Cuidado para não deixar as peças acumularem!",
+  "duration": 3,
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-12-04"
 }
