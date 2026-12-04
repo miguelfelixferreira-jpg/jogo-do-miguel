@@ -17,25 +17,24 @@
 
 body {
   min-height: 100vh;
+  padding: 20px;
   background: var(--fundo);
   color: var(--texto);
   font-family: Arial, sans-serif;
-  padding: 20px;
-  transition: background 0.2s, color 0.2s;
 }
 
-body.tema-claro {
+body.tema-claro,
+:root[data-theme="light"] {
   color-scheme: light;
   --fundo: #eaf2ff;
   --painel: #ffffff;
   --borda: #c5d5ed;
   --texto: #14213b;
   --destaque: #086b9a;
-  --botao: #1766b5;
 }
 
 .jogo {
-  width: min(100%, 850px);
+  width: min(100%, 750px);
   margin: auto;
 }
 
@@ -43,10 +42,11 @@ body.tema-claro {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 22px;
 }
 
-.autor {
+.subtitulo {
   color: var(--destaque);
   font-size: 12px;
   font-weight: bold;
@@ -55,22 +55,23 @@ body.tema-claro {
 }
 
 h1 {
-  font-size: clamp(28px, 5vw, 42px);
+  font-size: clamp(26px, 5vw, 40px);
 }
 
-.subtitulo {
-  opacity: 0.75;
-  margin-top: 5px;
+.descricao {
+  margin-top: 7px;
+  opacity: 0.8;
 }
 
 button {
   cursor: pointer;
   border: none;
   border-radius: 10px;
-  min-height: 46px;
+  min-height: 44px;
   padding: 10px 16px;
   font-size: 15px;
   font-weight: bold;
+  touch-action: manipulation;
 }
 
 button:focus-visible {
@@ -78,35 +79,26 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .botao-tema {
   background: var(--painel);
   border: 1px solid var(--borda);
   color: var(--texto);
-  font-size: 22px;
 }
 
-.painel {
+.painel-informacoes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 20px;
 }
 
-.informacao,
-.cartao {
+.informacao {
   background: var(--painel);
   border: 1px solid var(--borda);
   border-radius: 14px;
-  padding: 15px;
-}
-
-.informacao {
+  padding: 14px 8px;
   text-align: center;
+  min-width: 0;
 }
 
 .informacao span {
@@ -118,164 +110,188 @@ button:disabled {
 
 .informacao strong {
   color: var(--destaque);
-  font-size: 22px;
-}
-
-.area-jogo {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.tabuleiro-container {
-  text-align: center;
-}
-
-.tabuleiro-container h2,
-.cartao h2 {
-  font-size: 15px;
-  margin-bottom: 12px;
-}
-
-#tabuleiro {
-  display: block;
-  width: 300px;
-  height: 600px;
-  max-width: 100%;
-  background: #05091a;
-  border: 2px solid var(--borda);
-  border-radius: 8px;
-}
-
-.lateral {
-  display: grid;
-  gap: 14px;
-  width: 190px;
-}
-
-.cartao p {
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: clamp(15px, 3vw, 22px);
   overflow-wrap: anywhere;
 }
 
-#proxima-peca {
-  display: block;
-  max-width: 100%;
-  margin: auto;
+.area-jogo {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
 }
 
-.pergunta {
+.titulo-tabuleiro {
+  margin-bottom: 15px;
+}
+
+.titulo-tabuleiro h2 {
+  margin-bottom: 8px;
+}
+
+#status {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+#tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  margin: auto;
+  padding: 8px;
+  background: #05091a;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+}
+
+.celula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.07);
+  color: white;
+  font-size: clamp(13px, 3vw, 25px);
+  transition: background 0.15s;
+}
+
+.peca-atual {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.peca-atual span {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.peca-atual strong {
+  color: var(--destaque);
+}
+
+.controles {
   margin-top: 20px;
-  padding: 20px;
+  padding: 18px;
+  text-align: center;
   background: var(--painel);
   border: 1px solid var(--borda);
   border-radius: 14px;
 }
 
-.pergunta h2 {
-  margin-bottom: 12px;
+.controles h2 {
+  margin-bottom: 14px;
 }
 
-.pergunta > p {
-  margin-bottom: 12px;
+.botoes-controle {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.botoes-controle button,
+#reiniciar {
+  background: var(--botao);
+  color: white;
+}
+
+.botoes-controle button {
+  min-width: 55px;
+  font-size: 20px;
+}
+
+.botoes-controle .botao-soltar {
+  font-size: 14px;
+}
+
+.ajuda {
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.mensagem {
+  margin-top: 16px;
+  padding: 15px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  text-align: center;
   line-height: 1.5;
 }
 
-.alternativas {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.alternativas button {
-  background: var(--botao);
-  color: white;
-}
-
-#resultado-pergunta {
-  margin-top: 12px;
-  font-weight: bold;
-}
-
-.botoes {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.botoes button {
-  background: var(--botao);
-  color: white;
-}
-
-.controles-mobile {
-  display: none;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.controles-mobile button {
+.instrucoes {
+  margin-top: 18px;
+  padding: 18px;
   background: var(--painel);
-  color: var(--texto);
   border: 1px solid var(--borda);
-  font-size: 22px;
-  touch-action: manipulation;
+  border-radius: 14px;
+  line-height: 1.6;
+}
+
+.instrucoes h2 {
+  margin-bottom: 10px;
+}
+
+.instrucoes p + p {
+  margin-top: 8px;
+}
+
+.tela-final {
+  margin-top: 18px;
+  padding: 22px;
+  background: var(--painel);
+  border: 2px solid var(--destaque);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.tela-final[hidden] {
+  display: none;
+}
+
+.tela-final p {
+  margin: 12px 0;
+  line-height: 1.5;
 }
 
 footer {
   text-align: center;
   opacity: 0.65;
   font-size: 12px;
-  margin-top: 28px;
-  padding-bottom: 15px;
+  margin-top: 25px;
+  line-height: 1.7;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 500px) {
   body {
+    padding: 10px;
+  }
+
+  .area-jogo {
     padding: 12px;
   }
 
-  .area-jogo {
-    gap: 10px;
-  }
-
   #tabuleiro {
-    width: min(58vw, 300px);
-    height: auto;
-    aspect-ratio: 1 / 2;
+    gap: 3px;
+    padding: 5px;
   }
 
-  .lateral {
-    width: min(35vw, 160px);
+  .cabecalho {
+    align-items: flex-start;
   }
 
-  .informacao {
-    padding: 10px 4px;
-  }
-
-  .informacao strong {
-    font-size: 18px;
-  }
-
-  .controles-mobile {
-    display: grid;
-  }
-}
-
-@media (max-width: 380px) {
-  .area-jogo {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .lateral {
-    width: 100%;
-    grid-template-columns: repeat(2, 1fr);
+  .botao-tema {
+    padding: 8px;
   }
 }
 
@@ -283,7 +299,6 @@ footer {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
   }
